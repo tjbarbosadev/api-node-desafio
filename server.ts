@@ -59,6 +59,23 @@ server.post("/api/courses", (request, reply) => {
   return reply.status(201).send({ courseId });
 });
 
+server.delete("/api/courses/:id", (request, reply) => {
+  type Params = {
+    id: number | string;
+  };
+
+  const params = request.params as Params;
+
+  const { id } = params;
+  const courseIndex = courses.findIndex((course) => course.id === id);
+
+  if (courseIndex === -1) return reply.status(404).send();
+
+  courses.splice(courseIndex, 1);
+
+  return reply.status(204).send();
+});
+
 server.listen({ port: 3001 }).then(() => {
   console.log("Server is running on port 3001");
 });
