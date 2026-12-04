@@ -1,7 +1,11 @@
 GET http://localhost:3001/api/courses
 
 ###
-GET http://localhost:3001/api/courses/923cf723-c8bf-4f7f-b7a9-5582f4a4b5b7
+GET http://localhost:3001/api/courses/8e661eed-b296-41f5-85f3-213a2b2e26d9
+
+###
+DELETE http://localhost:3001/api/courses/8e661eed-b296-41f5-85f3-213a2b2e26d9
+
 ###
 POST http://localhost:3001/api/courses
 Content-Type: application/json
