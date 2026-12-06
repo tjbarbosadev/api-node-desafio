@@ -1,1 +1,4 @@
 *.http
+.env
+.env.*
+node_modules
