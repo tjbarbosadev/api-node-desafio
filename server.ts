@@ -1,7 +1,15 @@
-import { eq } from 'drizzle-orm';
+import { fastifySwagger } from '@fastify/swagger';
+import scalarAPIReference from '@scalar/fastify-api-reference';
 import fastify from 'fastify';
-import { db } from './src/database/client.ts';
-import { courses } from './src/database/schema.ts';
+import {
+  jsonSchemaTransform,
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from 'fastify-type-provider-zod';
+import { createCoursesRoute } from './src/routes/create-course-route.ts';
+import { getCoursesByIdRoute } from './src/routes/get-course-id-route.ts';
+import { getCoursesRoute } from './src/routes/get-course-route.ts';
 
 const server = fastify({
   logger: {
@@ -13,52 +21,31 @@ const server = fastify({
       },
     },
   },
-});
-server.get('/api/courses', async (request: any, reply: any) => {
-  const result = await db
-    .select({
-      id: courses.id,
-      title: courses.title,
-    })
-    .from(courses);
-  return reply.send({ courses: result });
-});
+}).withTypeProvider<ZodTypeProvider>();
 
-server.get('/api/courses/:id', async (request, reply) => {
-  type Params = {
-    id: string;
-  };
-
-  const params = request.params as Params;
-  const { id } = params;
-
-  const result = await db.select().from(courses).where(eq(courses.id, id));
-
-  if (result.length > 0) {
-    return { course: result[0] };
-  }
-
-  return reply.status(404).send();
+server.register(fastifySwagger, {
+  openapi: {
+    info: {
+      title: 'Desafio Nodejs',
+      version: '1.0.0',
+    },
+  },
+  transform: jsonSchemaTransform,
 });
 
-server.post('/api/courses', async (request, reply) => {
-  type Body = {
-    title: string;
-    description: string;
-  };
-
-  const { title, description } = request.body as Body;
-
-  const result = await db
-    .insert(courses)
-    .values({
-      title,
-      description,
-    })
-    .returning();
-
-  return reply.status(201).send({ courseID: result[0].id });
+server.register(scalarAPIReference, {
+  routePrefix: '/docs',
+  configuration: {
+    theme: 'kepler',
+  },
 });
+
+server.setValidatorCompiler(validatorCompiler);
+server.setSerializerCompiler(serializerCompiler);
+
+server.register(createCoursesRoute);
+server.register(getCoursesRoute);
+server.register(getCoursesByIdRoute);
 
 server.listen({ port: 3001 }).then(() => {
   console.log('Server is running on port 3001');
