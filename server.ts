@@ -41,6 +41,25 @@ server.get('/api/courses/:id', async (request, reply) => {
   return reply.status(404).send();
 });
 
+server.post('/api/courses', async (request, reply) => {
+  type Body = {
+    title: string;
+    description: string;
+  };
+
+  const { title, description } = request.body as Body;
+
+  const result = await db
+    .insert(courses)
+    .values({
+      title,
+      description,
+    })
+    .returning();
+
+  return reply.status(201).send({ courseID: result[0].id });
+});
+
 server.listen({ port: 3001 }).then(() => {
   console.log('Server is running on port 3001');
 });
