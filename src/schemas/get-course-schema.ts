@@ -5,6 +5,22 @@ export const getCourseSchema = {
     tags: ['courses'],
     summary: 'Get all courses',
     description: 'This endpoint retrieves a list of all courses.',
+    querystring: z.object({
+      search: z
+        .string()
+        .optional()
+        .describe('Search term to filter courses by title.'),
+      orderBy: z
+        .enum(['title', 'id'])
+        .optional()
+        .default('title')
+        .describe('Field to order the courses by.'),
+      page: z.coerce
+        .number()
+        .optional()
+        .default(1)
+        .describe('Page number for pagination.'),
+    }),
     response: {
       200: z.object({
         courses: z.array(
@@ -13,6 +29,9 @@ export const getCourseSchema = {
             title: z.string(),
           }),
         ),
+        total: z
+          .number()
+          .describe('Total number of courses matching the search criteria.'),
       }),
     },
   },
