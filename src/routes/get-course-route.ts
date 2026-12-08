@@ -1,7 +1,7 @@
-import { and, asc, ilike, type SQL } from 'drizzle-orm';
+import { and, asc, eq, ilike, type SQL } from 'drizzle-orm';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { db } from '../database/client.ts';
-import { courses } from '../database/schema.ts';
+import { courses, enrollements } from '../database/schema.ts';
 import { getCourseSchema } from '../schemas/get-course-schema.ts';
 
 export const getCoursesRoute: FastifyPluginAsyncZod = async (server) => {
@@ -18,12 +18,18 @@ export const getCoursesRoute: FastifyPluginAsyncZod = async (server) => {
         .select({
           id: courses.id,
           title: courses.title,
+          enrollees: db.$count(
+            enrollements,
+            eq(enrollements.courseId, courses.id),
+          ),
         })
         .from(courses)
+        .leftJoin(enrollements, eq(enrollements.courseId, courses.id))
         .orderBy(asc(courses[orderBy]))
-        .offset((page - 1) * 2)
-        .limit(2)
-        .where(and(...conditions)),
+        .offset((page - 1) * 10)
+        .limit(10)
+        .where(and(...conditions))
+        .groupBy(courses.id),
       db.$count(courses, and(...conditions)),
     ]);
 

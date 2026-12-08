@@ -15,6 +15,27 @@
       "when": 1796565297352,
       "tag": "0001_sticky_goliath",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796654578873,
+      "tag": "0002_burly_wolf_cub",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796654672202,
+      "tag": "0003_simple_rockslide",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796657119196,
+      "tag": "0004_cold_forge",
+      "breakpoints": true
     }
   ]
 }

@@ -27,6 +27,9 @@ export const getCourseSchema = {
           z.object({
             id: z.string().uuid(),
             title: z.string(),
+            enrollees: z
+              .number()
+              .describe('Number of users enrolled in the course.'),
           }),
         ),
         total: z
