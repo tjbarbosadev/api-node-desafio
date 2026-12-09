@@ -7,20 +7,23 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
-import { createCoursesRoute } from './src/routes/create-course-route.ts';
-import { getCoursesByIdRoute } from './src/routes/get-course-id-route.ts';
-import { getCoursesRoute } from './src/routes/get-course-route.ts';
+import { createCoursesRoute } from './routes/create-course-route.ts';
+import { getCoursesByIdRoute } from './routes/get-course-id-route.ts';
+import { getCoursesRoute } from './routes/get-course-route.ts';
 
 const server = fastify({
-  logger: {
-    transport: {
-      target: 'pino-pretty',
-      options: {
-        translateTime: 'HH:MM:ss Z',
-        ignore: 'pid,hostname',
-      },
-    },
-  },
+  logger:
+    process.env.NODE_ENV === 'development'
+      ? {
+          transport: {
+            target: 'pino-pretty',
+            options: {
+              translateTime: 'HH:MM:ss Z',
+              ignore: 'pid,hostname',
+            },
+          },
+        }
+      : false,
 }).withTypeProvider<ZodTypeProvider>();
 
 server.register(fastifySwagger, {
@@ -47,6 +50,4 @@ server.register(createCoursesRoute);
 server.register(getCoursesRoute);
 server.register(getCoursesByIdRoute);
 
-server.listen({ port: 3001 }).then(() => {
-  console.log('Server is running on port 3001');
-});
+export { server };
