@@ -18,6 +18,7 @@
   "dependencies": {
     "@fastify/swagger-ui": "^6.1.5",
     "@scalar/fastify-api-reference": "^1.87.0",
+    "argon2": "^0.45.2",
     "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",
     "fastify-type-provider-zod": "^7.0.0",

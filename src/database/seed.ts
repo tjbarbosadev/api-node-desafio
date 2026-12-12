@@ -1,16 +1,44 @@
 import { fakerPT_BR as faker } from '@faker-js/faker';
+import { hash } from 'argon2';
 import { db } from './client.ts';
 import { courses, enrollements, users } from './schema.ts';
 
 async function seed() {
+  const password = await hash('123456');
+
   const userInsert = await db
     .insert(users)
     .values([
-      { name: faker.person.fullName(), email: faker.internet.email() },
-      { name: faker.person.fullName(), email: faker.internet.email() },
-      { name: faker.person.fullName(), email: faker.internet.email() },
-      { name: faker.person.fullName(), email: faker.internet.email() },
-      { name: faker.person.fullName(), email: faker.internet.email() },
+      {
+        name: faker.person.fullName(),
+        email: faker.internet.email(),
+        password: password,
+        role: 'student',
+      },
+      {
+        name: faker.person.fullName(),
+        email: faker.internet.email(),
+        password: password,
+        role: 'student',
+      },
+      {
+        name: faker.person.fullName(),
+        email: faker.internet.email(),
+        password: password,
+        role: 'student',
+      },
+      {
+        name: faker.person.fullName(),
+        email: faker.internet.email(),
+        password: password,
+        role: 'student',
+      },
+      {
+        name: faker.person.fullName(),
+        email: faker.internet.email(),
+        password: password,
+        role: 'student',
+      },
     ])
     .returning();
 
