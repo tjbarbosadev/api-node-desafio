@@ -32,5 +32,5 @@ test('get course by ID - not found', async () => {
     `/api/courses/${nonExistentId}`,
   );
 
-  expect(response.status).toBe(404);
+  expect(response.status).toBe(401);
 });

@@ -1,6 +1,8 @@
 import z from 'zod';
+import { checkRequestJwt } from '../routes/hooks/check-request-jwt.ts';
 
 export const getCourseByIdSchema = {
+  preHandler: [checkRequestJwt],
   schema: {
     tags: ['courses'],
     summary: 'Get a course by ID',

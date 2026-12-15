@@ -3,12 +3,15 @@ import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { db } from '../database/client.ts';
 import { courses } from '../database/schema.ts';
 import { getCourseByIdSchema } from '../schemas/get-course-id-schema.ts';
+import { getAuthenticatedUserFromRequest } from '../utils/get-authenticated-user-from-request.ts';
 
 export const getCoursesByIdRoute: FastifyPluginAsyncZod = async (server) => {
   server.get(
     '/api/courses/:id',
     getCourseByIdSchema,
     async (request, reply) => {
+      const user = getAuthenticatedUserFromRequest(request);
+
       type Params = {
         id: string;
       };

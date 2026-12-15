@@ -1,6 +1,9 @@
 import z from 'zod';
+import { checkRequestJwt } from '../routes/hooks/check-request-jwt.ts';
+import { checkUserRole } from '../routes/hooks/check-user-role.ts';
 
 export const getCourseSchema = {
+  preHandler: [checkRequestJwt, checkUserRole('manager')],
   schema: {
     tags: ['courses'],
     summary: 'Get all courses',

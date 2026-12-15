@@ -10,6 +10,7 @@ import {
 import { createCoursesRoute } from './routes/create-course-route.ts';
 import { getCoursesByIdRoute } from './routes/get-course-id-route.ts';
 import { getCoursesRoute } from './routes/get-course-route.ts';
+import { LoginRoute } from './routes/login.ts';
 
 const server = fastify({
   logger:
@@ -49,5 +50,6 @@ server.setSerializerCompiler(serializerCompiler);
 server.register(createCoursesRoute);
 server.register(getCoursesRoute);
 server.register(getCoursesByIdRoute);
+server.register(LoginRoute);
 
 export { server };
