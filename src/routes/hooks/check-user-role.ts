@@ -4,10 +4,9 @@ import { getAuthenticatedUserFromRequest } from '../../utils/get-authenticated-u
 
 export function checkUserRole(userRole: JwtPayload['role']) {
   return async function (request: FastifyRequest, reply: FastifyReply) {
-    const user = getAuthenticatedUserFromRequest(request); // Assuming you have a function to get the authenticated user
-    console.log('Request user:', user); // Log the user object for debugging
+    const user = getAuthenticatedUserFromRequest(request);
 
-    const { role } = user as JwtPayload; // Cast the user to JwtPayload type
+    const { role } = user as JwtPayload;
 
     if (role !== userRole) {
       return reply.status(401).send({ message: 'Unauthorized' });

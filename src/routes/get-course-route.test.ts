@@ -3,17 +3,19 @@ import request from 'supertest';
 import { expect, test } from 'vitest';
 import { server } from '../app';
 import { makeCourse } from '../tests/factories/make-course';
+import { makeAuthenticatedUser } from '../tests/factories/make-user';
 
 test('get course route', async () => {
-  await server.ready(); // Ensure the server is ready before making requests
+  await server.ready();
+  const { token } = await makeAuthenticatedUser('manager');
 
-  const titleID = randomUUID(); // Generate a unique title for the course
+  const titleID = randomUUID();
 
-  const course = await makeCourse(titleID); // Create a course to ensure there is a valid ID for testing
+  const course = await makeCourse(titleID);
 
-  const response = await request(server.server).get(
-    `/api/courses?search=${titleID}`,
-  );
+  const response = await request(server.server)
+    .get(`/api/courses?search=${titleID}`)
+    .set('Authorization', token);
 
   expect(response.status).toBe(200);
   expect(response.body).toEqual({
@@ -26,6 +28,4 @@ test('get course route', async () => {
       },
     ],
   });
-
-  console.log('Response body:', response.body); // Log the response body for debugging
 });

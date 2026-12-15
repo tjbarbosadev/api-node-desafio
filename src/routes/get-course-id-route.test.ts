@@ -3,15 +3,17 @@ import request from 'supertest';
 import { expect, test } from 'vitest';
 import { server } from '../app.ts';
 import { makeCourse } from '../tests/factories/make-course.ts';
+import { makeAuthenticatedUser } from '../tests/factories/make-user.ts';
 
 test('get course by ID', async () => {
-  await server.ready(); // Ensure the server is ready before making requests
+  await server.ready();
 
-  const course = await makeCourse(); // Create a course to ensure there is a valid ID for testing
+  const { token } = await makeAuthenticatedUser('student');
+  const course = await makeCourse();
 
-  const response = await request(server.server).get(
-    `/api/courses/${course.id}`,
-  );
+  const response = await request(server.server)
+    .get(`/api/courses/${course.id}`)
+    .set('Authorization', `${token}`);
 
   expect(response.status).toBe(200);
   expect(response.body).toEqual({
@@ -24,13 +26,14 @@ test('get course by ID', async () => {
 });
 
 test('get course by ID - not found', async () => {
-  await server.ready(); // Ensure the server is ready before making requests
+  await server.ready();
 
-  const nonExistentId = randomUUID(); // Generate a random UUID that does not exist in the database
+  const { token } = await makeAuthenticatedUser('student');
+  const nonExistentId = randomUUID();
 
-  const response = await request(server.server).get(
-    `/api/courses/${nonExistentId}`,
-  );
+  const response = await request(server.server)
+    .get(`/api/courses/${nonExistentId}`)
+    .set('Authorization', `${token}`);
 
-  expect(response.status).toBe(401);
+  expect(response.status).toBe(404);
 });
