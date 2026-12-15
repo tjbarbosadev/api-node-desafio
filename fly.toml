@@ -21,4 +21,4 @@ primary_region = 'iad'
   cpus = 1
 
 [deploy]
-  release_commando = "npm run db:migrate"
+  release_command = "npm run db:migrate"
